@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Онлайн школа английского | Lingvo.online</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2c3e50;
+      scroll-behavior: smooth;
+      background: #f9fbfd;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 0;
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-container {
+      display: inline-block;
+      margin: 0 auto 20px;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .school-logo {
+      max-width: 220px;
+      height: auto;
+      display: block;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin: 15px 0;
+      color: #2980b9;
+    }
+
+    header p {
+      font-size: 1.25rem;
+      max-width: 700px;
+      margin: 0 auto 25px;
+      color: #3498db;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.85);
+      color: #2980b9;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: #3498db;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .header-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-max {
+      background: linear-gradient(to right, #22a7f0, #1a7dbb);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    section {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      margin: 30px 0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+      font-size: 2rem;
+      border-bottom: 2px solid #3498db;
+      padding-bottom: 10px;
+      display: inline-block;
+    }
+
+    .services-list, .faq-list, .prices-list, .formats-list, .reviews-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .service-item, .faq-item, .price-item, .format-item {
+      display: flex;
+      gap: 15px;
+      font-size: 1.15rem;
+      color: #34495e;
+    }
+
+    .service-item i, .format-item i {
+      color: #3498db;
+      font-size: 1.3rem;
+      margin-top: 4px;
+    }
+
+    .about-text, .edu-text {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .price-item strong {
+      color: #2980b9;
+    }
+
+    /* Отзывы */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .review-card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: relative;
+      border-left: 4px solid #3498db;
+    }
+
+    .review-card::before {
+      content: """;
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 4rem;
+      color: #e3f2fd;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    .review-text {
+      font-style: italic;
+      margin-bottom: 12px;
+      color: #555;
+    }
+
+    .review-author {
+      font-weight: bold;
+      color: #2980b9;
+    }
+
+    /* Форма заявки */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-group textarea {
+      height: 120px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      background: linear-gradient(to right, #3498db, #2980b9);
+      color: white;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(52, 152, 219, 0.6);
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 2rem; }
+      header p { font-size: 1.1rem; }
+      .nav-btn { padding: 6px 12px; font-size: 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="lingvo.jpg" alt="Lingvo.online" class="school-logo">
+      </div>
+      <h1>✨ Школа Lingvo.online</h1>
+      <p>Только онлайн · Гибкий график · Микро-обучение · Разовые консультации</p>
+
+      <div class="nav-buttons">
+        <a href="#faq" class="nav-btn">FAQ</a>
+        <a href="#formats" class="nav-btn">Форматы</a>
+        <a href="#prices" class="nav-btn">Цены</a>
+        <a href="#about" class="nav-btn">Обо мне</a>
+        <a href="#education" class="nav-btn">Образование</a>
+        <a href="#reviews" class="nav-btn">Отзывы</a>
+        <a href="#contact" class="nav-btn">Записаться</a>
+      </div>
+
+      <div class="header-buttons">
+        <a href="https://t.me/your_max_username" class="btn btn-max">
+          <i class="fab fa-telegram"></i> Написать Max
+        </a>
+      </div>
+    </header>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2><i class="fas fa-question-circle"></i> Частые вопросы</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <strong>❓ Есть ли пробное занятие?</strong><br>
+          Да! Первое микро-занятие (15–20 мин) — бесплатно, чтобы познакомиться и обсудить цели.
+        </div>
+        <div class="faq-item">
+          <strong>❓ Как проходят онлайн-занятия?</strong><br>
+          Через Zoom и др. онлайн платформы. Используем интерактивные материалы, общаемся в реальном времени.
+        </div>
+        <div class="faq-item">
+          <strong>❓ Сколько длится занятие?</strong><br>
+          Стандарт — 40 мин, но можно выбрать микро-формат: 15, 20 или 30 минут под конкретную задачу, либо увеличить время.
+        </div>
+        <div class="faq-item">
+          <strong>❓ Можно ли разово разобрать ДЗ?</strong><br>
+          Конечно! Это отдельная услуга — оплачивается по факту (одно занятие).
+        </div>
+      </div>
+    </section>
+
+    <!-- Форматы обучения -->
+    <section id="formats">
+      <h2><i class="fas fa-chalkboard-teacher"></i> Форматы обучения</h2>
+      <div class="formats-list">
+        <div class="format-item">
+          <i class="fas fa-comments"></i>
+          <div>
+            <strong> Мини-группа (группа 3–4 человека)</strong><br>
+            Практика общения, игры, дискуссии.
+          </div>
+        </div>
+        <div class="format-item">
+          <i class="fas fa-user"></i>
+          <div>
+            <strong>Индивидуальные занятия</strong><br>
+            Персональная программа под ваши цели — с нуля до продвинутого уровня.
+          </div>
+        </div>
+        <div class="format-item">
+          <i class="fas fa-bolt"></i>
+          <div>
+            <strong>Микро-обучение</strong><br>
+            Подходит для очент занятых людей. График плавающий.
+          </div>
+        </div>
+        <div class="format-item">
+          <i class="fas fa-book-open"></i>
+          <div>
+            <strong>Подготовка к IELTS</strong><br>
+            Полный курс: Speaking, Writing, Listening, Reading + пробные тесты.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цены -->
+    <section id="prices">
+      <h2><i class="fas fa-tag"></i> Цены</h2>
+      <div class="prices-list">
+        <div class="price-item"><strong>• Индивидуальное занятие (40 мин):</strong> 2 000 ₽</div>
+        <div class="price-item"><strong>• Микро-занятие (15 мин):</strong> 500 ₽</div>
+        <div class="price-item"><strong>• Разбор ДЗ / КР (30 мин):</strong> 600 ₽</div>
+        <div class="price-item"><strong>• Групповое занятие (40 мин, 3–4 чел):</strong> от 650 ₽ с человека</div>
+        <div class="price-item"><strong>• Подготовка к IELTS :</strong> 2500 ₽</div>
+        <div class="price-item"><em>Оплата по СБП. Возможно оформление чека.Подписание договора.</em></div>
+      </div>
+    </section>
+
+    <!-- Обо мне -->
+    <section id="about">
+      <h2><i class="fas fa-user"></i> Обо мне</h2>
+      <p class="about-text">
+        Привет! Меня зовут Юлия, я руководитель онлайн школы Lingvo.online. Мой опыт преподаванияс более 14 лет. 
+        Мои ученики — школьники, студенты и взрослые, которые хотят свободно говорить, 
+        сдать экзамен или просто перестать бояться языка, а возможно планируют поступление в иностранный ВУЗ или миграцию. Я верю, что обучение должно быть живым, 
+        практичным и без стресса. У нас на занятиях вы не зубрите правила — вы сразу применяете их в речи. 
+        Мои занятия — это поддержка, чёткий план и результат.
+      </p>
+    </section>
+
+    <!-- Образование -->
+    <section id="education">
+      <h2><i class="fas fa-graduation-cap"></i> Образование</h2>
+      <p class="edu-text">
+        • Выпускница <strong>Факультета Романо-Германской Филологии БашГУ</strong><br>
+        • Сертифицированный преподаватель <strong>и переводчик</strong><br>
+        • Прошла курсы повышения квалификации по методике преподавания IELTS <br>
+        • Постоянно участвую в профессиональных вебинарах и конференциях
+      </p>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="reviews">
+      <h2><i class="fas fa-comments-dollar"></i> Отзывы учеников</h2>
+      <div class="reviews-grid">
+        <div class="review-card">
+          <p class="review-text">Юлия — волшебница! За 4 микро-сессии помогла подготовиться к презентации на английском. Теперь не боюсь выступать!</p>
+          <p class="review-author">— Артём, 28 лет</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">Спасибо за помощь с домашкой! Объяснила за 20 минут то, что не понимал неделю. Очень рекомендую разовые консультации.</p>
+          <p class="review-author">— Соня, 9 класс</p>
+        </div>
+        <div class="review-card">
+          <p class="review-text">Готовились к IELTS всего 2 месяца — результат 7.0! Юлия чётко показала, как структурировать ответы и избегать типичных ошибок.</p>
+          <p class="review-author">— Никита, 19 лет</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Форма заявки -->
+    <section id="contact">
+      <h2><i class="fas fa-paper-plane"></i> Записаться на занятие</h2>
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-group">
+          <label for="name">Ваше имя*</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Телефон или Telegram*</label>
+          <input type="text" id="phone" name="contact" placeholder="+7 или @username" required>
+        </div>
+        <div class="form-group">
+          <label for="goal">Ваша цель</label>
+          <select id="goal" name="goal">
+            <option value="">Выберите...</option>
+            <option value="ielts">Подготовка к IELTS</option>
+            <option value="conversation">Разговорный английский</option>
+            <option value="school">Для школьника (1–11 кл)</option>
+            <option value="homework">Разбор ДЗ / КР</option>
+            <option value="micro">Микро-занятие</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Комментарий (по желанию)</label>
+          <textarea id="message" name="message" placeholder="Например: «Нужна помощь с IELTS Writing, хочу начать с понедельника»"></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Отправить заявку</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const particles = [];
+    const colors = ['#3498db', '#2980b9', '#1abc9c', '#34495e', '#16a085', '#2e86c1'];
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 6 + 2;
+        this.speedX = Math.random() * 1 - 0.5;
+        this.speedY = Math.random() * 1 - 0.5;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+      }
+
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+        if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+      }
+
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.globalAlpha = 0.6;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function init() {
+      for (let i = 0; i < 50; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+</html>
